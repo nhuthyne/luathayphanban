@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Truy cập tài liệu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --pink:#f8bbd0;
+  --purple:#ba68c8;
+  --blue:#64b5f6;
+  --bg1:#fde2e4;
+  --bg2:#e0f4ff;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2));
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.container{
+  width:90%;
+  max-width:380px;
+  background:#ffffffdd;
+  backdrop-filter:blur(6px);
+  border-radius:22px;
+  padding:26px 22px 30px;
+  text-align:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.15);
+  z-index:2;
+}
+
+/* AVATAR */
+.avatar{
+  width:120px;
+  height:120px;
+  margin:0 auto 16px;
+  border-radius:50%;
+  overflow:hidden;
+  border:5px solid var(--pink);
+}
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* TEXT */
+p{
+  font-size:14.5px;
+  color:#555;
+  line-height:1.55;
+  margin-bottom:14px;
+}
+
+/* BUTTONS */
+button{
+  width:100%;
+  padding:14px 0;
+  font-size:16px;
+  border:none;
+  border-radius:28px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+#mainBtn{
+  background:var(--purple);
+  color:#fff;
+}
+#mainBtn:hover{opacity:.9}
+
+#fileBtn{
+  background:var(--blue);
+  color:#fff;
+  display:none;
+}
+
+#countdown{
+  margin-top:10px;
+  font-weight:600;
+  color:#6a1b9a;
+}
+
+#status{
+  margin-top:10px;
+  font-weight:600;
+  color:#e53935;
+}
+
+/* SNOW */
+.snow{
+  position:fixed;
+  top:-12px;
+  color:#fff;
+  font-size:16px;
+  pointer-events:none;
+  animation:fall linear infinite;
+  opacity:.8;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="avatar">
+    <img src="https://sf-static.upanhlaylink.com/img/image_20251218be9bb481d1c7a17aba1c6210769a287c.jpg">
+  </div>
+
+  <p>
+    “ Nhấp vào nút truy cập phía bên dưới, sau khi vào shopee hãy đợi 10 giây
+    rồi trở lại vào web để truy cập File hay tài liệu cần lấy “
+  </p>
+
+  <button id="mainBtn">Truy cập</button>
+  <button id="fileBtn">Truy cập tài liệu & File</button>
+
+  <div id="countdown"></div>
+  <div id="status"></div>
+</div>
+
+<script>
+/* ===== CONFIG ===== */
+const WAIT_TIME = 10 * 1000;
+const FILE_TIME = 5 * 60 * 1000;
+const KEY_START = "shopee_start";
+const KEY_UNLOCK = "file_unlock";
+
+/* ===== ELEMENT ===== */
+const mainBtn = document.getElementById("mainBtn");
+const fileBtn = document.getElementById("fileBtn");
+const countdownEl = document.getElementById("countdown");
+const statusEl = document.getElementById("status");
+
+let timer=null;
+
+/* ===== RESET ===== */
+function reset(msg){
+  localStorage.removeItem(KEY_START);
+  localStorage.removeItem(KEY_UNLOCK);
+  mainBtn.style.display="block";
+  fileBtn.style.display="none";
+  mainBtn.innerText="Truy cập";
+  countdownEl.innerText="";
+  statusEl.innerText=msg||"";
+  if(timer) clearInterval(timer);
+}
+
+/* ===== START ===== */
+function startAccess(){
+  const now=Date.now();
+  localStorage.setItem(KEY_START,now);
+  mainBtn.style.display="none";
+  statusEl.innerText="";
+  startCountdown(now);
+  window.location.href="https://s.shopee.vn/6Ae4C7ROMz";
+}
+
+/* ===== COUNTDOWN DISPLAY ===== */
+function startCountdown(start){
+  if(timer) clearInterval(timer);
+  timer=setInterval(()=>{
+    const remain=WAIT_TIME-(Date.now()-start);
+    if(remain>0){
+      countdownEl.innerText=`⏳ Đang đếm: ${Math.ceil(remain/1000)} giây`;
+    }else{
+      countdownEl.innerText="✔ Đã đủ 10 giây";
+      clearInterval(timer);
+    }
+  },500);
+}
+
+/* ===== CHECK STATE ===== */
+function checkState(){
+  const start=localStorage.getItem(KEY_START);
+  const unlock=localStorage.getItem(KEY_UNLOCK);
+  const now=Date.now();
+
+  if(unlock){
+    if(now-unlock>=FILE_TIME){
+      reset(""></msg>
+    }else{
+      mainBtn.style.display="none";
+      fileBtn.style.display="block";
+      fileBtn.onclick=()=>window.location.href=
+      "https://docs.google.com/document/d/1-AczkDnMaiETz8CXb42j3FEo7GWReKLjln5seMIFPvg/edit?usp=drivesdk";
+    }
+    return;
+  }</script></body></html>
